@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normalización de una Base de Datos - Factura Tienda de Zapatos</title>
+  <link rel="icon" type="image/jpg" href="Imagennes/logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Normalización de una Base de Datos</h1>
+    <p>Nombre: Jose Esteban Sana Archila</p>
+  </header>
+
+  <!-- 🔹 Menú fijo de navegación -->
+  <nav class="navbar">
+    <button onclick="scrollToSection('fn1')">1FN</button>
+    <button onclick="scrollToSection('fn2')">2FN</button>
+    <button onclick="scrollToSection('fn3')">3FN</button>
+    <button onclick="scrollToSection('diagrama')">Diagrama completo</button>
+    <button onclick="scrollToSection('relaciones')">Relaciones</button>
+    <button onclick="scrollToSection('conclusion')">Conclusión</button>
+  </nav>
+
+  <main>
+    <section class="introduccion">
+      <h2>¿Qué es la normalización?</h2>
+      <p>
+        La normalización es un proceso utilizado en el diseño de bases de datos relacionales
+        para minimizar la redundancia de datos y evitar problemas de inconsistencia.
+        Se logra descomponiendo las tablas en estructuras más pequeñas y relacionadas entre sí.
+      </p>
+      <p>
+        A continuación, se mostrará un ejemplo para poder entender mejor la normalización.
+      </p>
+    </section>
+
+    <section class="imagen-diagrama">
+      <h2>Factura zapatería</h2>
+      <p>
+        A continuación, se muestra una factura de una tienda de zapatos para entender mejor cómo se aplica el proceso de normalización en una base de datos relacional.
+      </p>
+      <img src="factura.jpg" alt="Factura">
+      <p>
+        Una factura generalmente contiene la siguiente información:
+      </p>
+      <ul>
+        <li><strong>Datos del cliente:</strong> Nombre, cédula/NIT, dirección, teléfono.</li>
+        <li><strong>Datos de la factura:</strong> Número de factura, fecha, medio de pago.</li>
+        <li><strong>Datos del vendedor:</strong> Nombre del vendedor o código de usuario.</li>
+        <li><strong>Detalle de productos:</strong> Código del producto, descripción, cantidad, precio unitario, subtotal.</li>
+        <li><strong>Totales:</strong> Subtotal general, IVA, total a pagar.</li>
+      </ul>
+      <p>
+        Para comenzar a normalizar, tenemos que identificar las características principales de la factura. Una vez identificadas, creamos una tabla en la cual pongamos los datos que caracterizan a cada tabla, como se muestra a continuación:
+      </p>
+      <ul>
+        <li><strong>Clientes:</strong> donde se almacena la información única de cada cliente.</li>
+        <li><strong>Facturas:</strong> contiene información general de cada transacción (fecha, cliente, vendedor).</li>
+        <li><strong>Productos:</strong> almacena los datos de cada producto que se vende en la zapatería.</li>
+        <li><strong>Detalle_Factura:</strong> relación entre una factura y los productos vendidos (cantidad, precio, subtotal).</li>
+        <li><strong>Vendedores:</strong> si se desea identificar quién realiza la venta.</li>
+      </ul>
+    </section>
+
+    <section class="normalizacion">
+      <h2>Etapas de la normalización</h2>
+
+      <article id="fn1">
+        <h3>Primera Forma Normal (1FN)</h3>
+        <img src="FN1.jpg" alt="1FN">
+        <p>
+          Se eliminan los grupos repetitivos. Cada campo debe contener un solo valor.
+          Por ejemplo, si una factura tiene múltiples productos, se deben separar en filas distintas.
+        </p>
+        <img src="FN1.2.jpg" alt="1FN ejemplo">
+      </article>
+
+      <article id="fn2">
+        <h3>Segunda Forma Normal (2FN)</h3>
+        <p>
+          Todos los campos que no son clave deben depender completamente del dato principal, en este caso el nombre del cliente depende de su número de identificación, así se sabe exactamente el usuario al que se quiere buscar si en algún caso hay un usuario con un mismo nombre.
+        </p>
+        <img src="FN2.jpg" alt="2FN">
+      </article>
+
+      <article id="fn3">
+        <h3>Tercera Forma Normal (3FN)</h3>
+        <p>
+          Se eliminan las dependencias transitivas. Los campos deben depender solamente de la clave primaria,
+          no de otros campos que no son clave, como se muestra en la tabla producto.
+        </p>
+        <img src="FN3.jpg" alt="2FN">
+      </article>
+    </section>
+
+    <section id="diagrama">
+      <h2>Diagrama completo de la zapatería</h2>
+      <p>
+        El siguiente diagrama muestra cómo queda organizada la base de datos de la zapatería después de aplicar las formas normales. 
+        Se puede observar que cada entidad (Clientes, Facturas, Productos, Vendedores y Detalle_Factura) tiene sus propios atributos, 
+        y que todas las tablas están relacionadas de manera lógica para evitar redundancias.
+      </p>
+      <img src="Diagrama bd zapateria.png" alt="Diagrama completo de la base de datos">
+    </section>
+
+    <section id="relaciones">
+      <h2>Relaciones Uno a Muchos y Muchos a Muchos</h2>
+      <p>
+        En el modelo de la zapatería encontramos diferentes tipos de relaciones:
+      </p>
+      <ul>
+        <li>
+          <strong>Relación Uno a Muchos (1:N):</strong> Un cliente puede tener muchas facturas, 
+          pero cada factura pertenece a un único cliente.
+        </li>
+        <li>
+          <strong>Relación Uno a Muchos (1:N):</strong> Un vendedor puede atender varias facturas, 
+          pero cada factura la realiza un solo vendedor.
+        </li>
+        <li>
+          <strong>Relación Muchos a Muchos (N:M):</strong> Una factura puede tener varios productos, 
+          y un mismo producto puede aparecer en diferentes facturas. 
+          Para resolver esta relación se utiliza la tabla <em>Detalle_Factura</em>.
+        </li>
+      </ul>
+      <p>
+        Estas relaciones garantizan que la base de datos sea más eficiente y organizada, facilitando la consulta de información.
+      </p>
+    </section>
+
+    <!-- 🔹 Conclusión extendida -->
+    <section id="conclusion" class="conclusion">
+      <h2>Conclusión</h2>
+      <p>
+        La normalización es una herramienta fundamental en el diseño de bases de datos porque permite evitar redundancias y garantizar la coherencia de la información. 
+        En el caso de la zapatería, hemos visto que una factura que inicialmente estaba en una sola tabla con datos repetidos se transforma en varias tablas relacionadas entre sí, 
+        cada una con un propósito específico. Esto no solo mejora la organización de los datos, sino que también facilita su actualización y reduce los errores.
+      </p>
+      <p>
+        En conclusión, aprender a normalizar una base de datos no solo es útil para el ámbito escolar, sino que prepara a los estudiantes para enfrentar retos del mundo laboral, 
+        donde la gestión de la información es clave en todos los sectores.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Arquitectura de datos - 2025</p>
+    <p>NRC: 80131</p>
+  </footer>
+
+  <script>
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+      revealSections();
+    });
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    function revealSections() {
+      const sections = document.querySelectorAll("section, article");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.2 });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+  </script>
+</body>
+</html>
